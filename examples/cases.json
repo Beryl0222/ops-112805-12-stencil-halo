@@ -160,5 +160,56 @@
     "scratch_cells": 192,
     "large_cells": 20000,
     "atol": 1e-10
+  },
+  "advance_requests": [
+    {
+      "interval": [
+        0,
+        3
+      ],
+      "tick": 0.25,
+      "max_steps": 4,
+      "calendar": "wet-dry"
+    },
+    {
+      "interval": [
+        0,
+        3
+      ],
+      "tick": 0.25,
+      "max_steps": 1,
+      "calendar": "wet-dry"
+    },
+    {
+      "interval": [
+        0,
+        4.5
+      ],
+      "tick": 0.25,
+      "max_steps": 8,
+      "calendar": "wet-dry"
+    }
+  ],
+  "calendar": {
+    "wet-dry": [
+      {
+        "at": 0,
+        "rev": "revA"
+      },
+      {
+        "at": 1.25,
+        "rev": "revB",
+        "flux_override": {
+          "sea": 0.4
+        }
+      },
+      {
+        "at": 2.75,
+        "rev": "revA",
+        "open_mass": {
+          "c": 0.75
+        }
+      }
+    ]
   }
 }

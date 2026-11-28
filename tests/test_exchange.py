@@ -18,3 +18,7 @@ class ExchangeTest(unittest.TestCase):
         self.assertNotIn("c", d["active_cells"]["revB"])
         self.assertEqual(d["records"][1][0], d["records"][-1][0])
         self.assertNotEqual(d["periodic_disagreement"]["value"], a[-2][-1])
+        calendar = d["calendar"]["wet-dry"]
+        self.assertEqual(calendar[2]["open_mass"].keys(), set(d["active_cells"]["revA"])-set(d["active_cells"]["revB"]))
+        self.assertEqual(d["advance_requests"][1]["max_steps"], 1)
+        self.assertGreater(calendar[1]["flux_override"]["sea"], 0)
