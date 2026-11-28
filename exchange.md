@@ -4,3 +4,4 @@
 records 中的提交以子步、分区、格修订及面文档 ID 为关联。如果等待发生在某个子步，后续子步才接受它已经交割的格状态。固定通量与周期都可以跨分区分别公布。
 advance_requests 声明半开区间、最细可交付时点间隔 tick、剩余子步数和日历。每个子步边界落在 tick 格上，子步不能跨日历生效点。日历中 flux_override 以当时的通量覆盖同名面，开格的 open_mass 只在开格时注入一次。关闭时的质量单独结算。
 cells 行依次为格 ID、分区 ID、体积和初始密度。faces 每行是面 ID、两端 ID、类别、系数或带符号的通量。records 的最后一列引用 face_documents，文档中所列为分区针对该步提交的面。calendar 的每项完整指定从该时刻起的修订及本段通量覆盖，进入下一项时按下一项与其修订取值。
+receipt_sequences 将提交记录和推进请求交错保留。face 的四项与 records 相同，replace_face 显式替换尚未交割子步中同分区同格修订的文档。advance 读取 wet-dry 日历，从所给起点推进至终点，沿用该日历的 tick。

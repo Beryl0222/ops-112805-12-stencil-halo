@@ -348,6 +348,90 @@
         "flux",
         -0.15
       ]
+    ],
+    "east-1-conflict": [
+      [
+        "bc",
+        "b",
+        "c",
+        "wall",
+        0
+      ],
+      [
+        "cd",
+        "c",
+        "d",
+        "wall",
+        0
+      ],
+      [
+        "periodic",
+        "d",
+        "a",
+        "conductance",
+        0.35
+      ]
+    ]
+  },
+  "receipt_sequences": {
+    "periodic_repair": [
+      [
+        "face",
+        0,
+        "west",
+        "revA",
+        "west-0"
+      ],
+      [
+        "face",
+        0,
+        "east",
+        "revA",
+        "east-0"
+      ],
+      [
+        "advance",
+        0,
+        1.25
+      ],
+      [
+        "face",
+        1,
+        "east",
+        "revB",
+        "east-1-conflict"
+      ],
+      [
+        "face",
+        1,
+        "west",
+        "revA",
+        "late-west"
+      ],
+      [
+        "face",
+        1,
+        "west",
+        "revB",
+        "west-1"
+      ],
+      [
+        "advance",
+        1.25,
+        2.75
+      ],
+      [
+        "replace_face",
+        1,
+        "east",
+        "revB",
+        "east-1"
+      ],
+      [
+        "advance",
+        1.25,
+        2.75
+      ]
     ]
   }
 }

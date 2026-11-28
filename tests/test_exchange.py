@@ -30,3 +30,12 @@ class ExchangeTest(unittest.TestCase):
         fixed = {row[0]: row[-1] for row in a if row[3] == "flux"}
         self.assertLess(fixed["sea"], 0)
         self.assertNotIn("flux_override", calendar[-1])
+        events = d["receipt_sequences"]["periodic_repair"]
+        self.assertEqual(events[2][2], events[6][1])
+        self.assertEqual(events[-1], events[6])
+        incoming = {face[0]: face for face in d["face_documents"][events[3][-1]]}
+        repaired = {face[0]: face for face in d["face_documents"][events[-2][-1]]}
+        self.assertEqual(incoming.keys(), repaired.keys())
+        self.assertEqual([key for key in incoming if incoming[key] != repaired[key]], ["periodic"])
+        self.assertEqual(next(face for face in d["face_documents"]["west-1"] if face[0] == "periodic"),
+                         repaired["periodic"])
