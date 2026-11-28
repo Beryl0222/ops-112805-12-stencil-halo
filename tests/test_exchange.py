@@ -22,3 +22,11 @@ class ExchangeTest(unittest.TestCase):
         self.assertEqual(calendar[2]["open_mass"].keys(), set(d["active_cells"]["revA"])-set(d["active_cells"]["revB"]))
         self.assertEqual(d["advance_requests"][1]["max_steps"], 1)
         self.assertGreater(calendar[1]["flux_override"]["sea"], 0)
+        for step, partition, revision, document in d["records"]:
+            face_ids = {row[0] for row in d["face_documents"][document]}
+            owned_cells = {key for key, owner, *_ in d["cells"] if partition == owner}
+            touching = {row[0] for row in d["faces"][revision] if owned_cells.intersection(row[1:3])}
+            self.assertEqual(face_ids, touching)
+        fixed = {row[0]: row[-1] for row in a if row[3] == "flux"}
+        self.assertLess(fixed["sea"], 0)
+        self.assertNotIn("flux_override", calendar[-1])
